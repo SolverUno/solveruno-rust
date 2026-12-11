@@ -1,0 +1,26 @@
+[package]
+name = "solveruno"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+authors = ["solver.uno"]
+description = "Official Rust SDK for the solver.uno captcha solving API"
+license = "MIT"
+homepage = "https://solver.uno"
+documentation = "https://solver.uno/en/docs"
+repository = "https://github.com/SolverUno/solveruno-rust"
+readme = "README.md"
+keywords = ["captcha", "recaptcha", "hcaptcha", "turnstile", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["time"] }
+uuid = { version = "1", features = ["v4"] }
+fastrand = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
